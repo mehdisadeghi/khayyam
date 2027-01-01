@@ -4,19 +4,24 @@
  * License: MIT
  */
 
-const yaml = require('yamljs')
-const path = require('path')
- 
-const data = yaml.load(path.join(path.dirname(__filename), 'khayyam.yaml'))
+const { readFileSync } = require('node:fs')
+const { join } = require('node:path')
 
-let quatrains = []
+const readJson = (file) => JSON.parse(readFileSync(join(__dirname, file), 'utf8'))
 
-for (let key in data['RUBAIYAT']) {
-    let item = []
-    for (let q in data['RUBAIYAT'][key]) {
-        item.push(data['RUBAIYAT'][key][q])
-    }
-    quatrains.push(item)
-}
+const quatrains = readJson('khayyam.json')
+const byId = Object.fromEntries(quatrains.map((q) => [q.id, q]))
+
+/**
+ * @deprecated Pre-2.0 shape: plain arrays of four line strings.
+ * Use `quatrains` / `byId` instead; this will be removed in a future major release.
+ */
+const legacy = quatrains.map((q) => q.lines)
+const metadata = readJson('metadata.json')
 
 module.exports = quatrains
+module.exports.default = quatrains
+module.exports.quatrains = quatrains
+module.exports.byId = byId
+module.exports.legacy = legacy
+module.exports.metadata = metadata

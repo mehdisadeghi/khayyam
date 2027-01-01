@@ -1,15 +1,41 @@
 {
   "name": "khayyamjs",
-  "version": "1.0.4",
+  "version": "2.0.0",
   "description": "Collection of 106 Omar Khayyam's quatrains",
   "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.js"
+    },
+    "./khayyam.json": "./khayyam.json",
+    "./khayyam.yaml": "./khayyam.yaml",
+    "./metadata.json": "./metadata.json",
+    "./audio/manifest.json": "./audio/manifest.json"
+  },
+  "files": [
+    "index.js",
+    "index.mjs",
+    "index.d.ts",
+    "khayyam.json",
+    "khayyam.yaml",
+    "metadata.json",
+    "audio/manifest.json"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && node --test test/khayyam.test.mjs"
+  },
   "repository": "git@github.com:mehdisadeghi/khayyam.git",
   "author": "Mehdi Sadeghi <msk1361@gmail.com>",
   "license": "MIT",
-  "files": [
-    "khayyam.yaml"
-  ],
-  "dependencies": {
-    "yamljs": "^0.3.0"
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
   }
 }
