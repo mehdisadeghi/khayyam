@@ -27,9 +27,16 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate.mjs",
-    "test": "node scripts/validate.mjs && node --test test/khayyam.test.mjs"
+    "test": "node scripts/validate.mjs && node --test test/khayyam.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
   },
-  "repository": "git@github.com:mehdisadeghi/khayyam.git",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mehdisadeghi/khayyam"
+  },
   "author": "Mehdi Sadeghi <msk1361@gmail.com>",
   "license": "MIT",
   "engines": {

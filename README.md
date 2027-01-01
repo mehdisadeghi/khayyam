@@ -37,6 +37,17 @@ Recordings live in `audio/Q001.ogg` … `audio/Q106.ogg` (not in the npm
 tarball). `audio/manifest.json` maps each quatrain id to its file, size,
 and SHA-256.
 
+# Release
+
+Bump `version` in `package.json`, commit, then push a matching `vX.Y.Z`
+tag. GitHub Actions runs the tests and publishes to npm:
+
+    git tag v2.0.0 && git push origin v2.0.0
+
+Publishing uses npm Trusted Publishing (OIDC) through `publish.yml`; no
+`NPM_TOKEN` secret is required. The trusted publisher must allow `npm publish`
+for `mehdisadeghi/khayyam` and the `publish.yml` workflow.
+
 # Develop
 
     npm ci
